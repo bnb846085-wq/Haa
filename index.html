@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>آيوشة ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:'Cairo',sans-serif;
+    background:radial-gradient(circle at top, #ff6fb3, #2b001f 50%, #0f000a);
+    color:white;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* ===== خلفيات ===== */
+.bg,.love-bg,.stars{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    overflow:hidden;
+}
+
+/* قلوب الواجهة الأولى */
+.bubble{
+    position:absolute;
+    bottom:-120px;
+    font-size:18px;
+    color:rgba(255,95,162,0.35);
+    animation: rise 16s linear infinite;
+}
+@keyframes rise{
+    from{transform:translateY(0) scale(.6);opacity:0}
+    15%{opacity:1}
+    to{transform:translateY(-120vh) scale(1.4);opacity:0}
+}
+
+/* ===== النجوم ===== */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:.8;
+    animation: twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:.3}
+    to{opacity:1}
+}
+
+/* نجمة ساقطة */
+.shooting-star{
+    position:absolute;
+    width:120px;
+    height:2px;
+    background:linear-gradient(90deg, white, transparent);
+    opacity:.9;
+    transform:rotate(-45deg);
+    animation: shoot 1.2s ease-out forwards;
+}
+@keyframes shoot{
+    from{transform:translate(0,0) rotate(-45deg);opacity:1}
+    to{transform:translate(600px,600px) rotate(-45deg);opacity:0}
+}
+
+/* ===== الشاشات ===== */
+.screen{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    position:relative;
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(14px);
+    border-radius:30px;
+    padding:40px 30px;
+    max-width:380px;
+    width:100%;
+    box-shadow:0 0 60px rgba(255,95,162,.35);
+    overflow:hidden;
+    animation: floatCard 4s ease-in-out infinite;
+}
+@keyframes floatCard{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius:32px;
+    background:linear-gradient(120deg, transparent, rgba(255,95,162,.8), transparent);
+    animation: shine 4s linear infinite;
+}
+@keyframes shine{
+    from{transform:translateX(-100%)}
+    to{transform:translateX(100%)}
+}
+
+/* ===== نصوص ===== */
+.name{
+    font-size:52px;
+    font-weight:700;
+    letter-spacing:3px;
+    margin-bottom:15px;
+    text-shadow:0 0 40px #ff5fa2;
+}
+
+input{
+    padding:14px;
+    font-size:18px;
+    border-radius:40px;
+    border:none;
+    outline:none;
+    text-align:center;
+    width:220px;
+}
+button{
+    margin-top:15px;
+    padding:14px 35px;
+    font-size:18px;
+    border-radius:40px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(135deg,#ff2f92,#ff6fb3);
+    color:white;
+}
+
+/* ===== انتقال ===== */
+.fade-out{
+    animation: fadeOut 1.2s ease forwards;
+}
+@keyframes fadeOut{
+    to{opacity:0;filter:blur(12px);transform:scale(1.05)}
+}
+.fade-in{
+    animation: fadeIn 1.2s ease forwards;
+}
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(.97)}
+    to{opacity:1}
+}
+
+/* ===== شاشة الحب ===== */
+#love{
+    flex-direction:column;
+    display:none;
+}
+
+#text{
+    font-size:22px;
+    line-height:2;
+    max-width:900px;
+    min-height:160px;
+}
+
+#countdown{
+    font-size:60px;
+    display:none;
+}
+
+.final{
+    font-size:26px;
+    line-height:2;
+    display:none;
+    animation: breathe 4s ease-in-out infinite;
+}
+@keyframes breathe{
+    50%{transform:scale(1.03)}
+}
+
+.photo-wrap{
+    position:relative;
+    width:260px;
+    height:260px;
+    margin-top:25px;
+    display:none;
+}
+.photo-wrap img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    box-shadow:0 0 45px rgba(255,95,162,.6);
+    transition:opacity 2.5s ease;
+}
+#img2{opacity:0}
+
+.boda{
+    font-size:42px;
+    margin-top:25px;
+    text-shadow:0 0 30px #ff5fa2;
+}
+
+audio{display:none}
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+
+<!-- شاشة القفل -->
+<div class="screen" id="lock">
+    <div class="card">
+        <div class="name">💖 دخول القلب 💖</div>
+        <input type="password" id="pass" placeholder="كلمة السر">
+        <br>
+        <button onclick="openHeart()">افتحي السر ❤️</button>
+    </div>
+</div>
+
+<!-- شاشة الحب -->
+<div class="screen" id="love">
+    <div class="love-bg"></div>
+    <div class="stars" id="stars"></div>
+
+    <div class="name">آيـــوشـــة 👑❤️</div>
+    <div id="text"></div>
+    <div id="countdown">10</div>
+
+    <div class="final" id="finalText">
+        قدري ❤️<br><br>
+        كل صورة فيهم حكاية  
+        بس الإحساس واحد 🤍
+    </div>
+
+    <div class="photo-wrap" id="photos">
+        <img src="love1.jpg">
+        <img src="love2.jpg" id="img2">
+    </div>
+
+    <div class="final boda" id="bodaName">𝓑𝓸𝓭𝓪 👑❤️</div>
+</div>
+
+<audio id="music" loop>
+    <source src="song.mp3">
+</audio>
+
+<script>
+/* قلوب الخلفية الأولى */
+for(let i=0;i<25;i++){
+    let b=document.createElement("div");
+    b.className="bubble";
+    b.innerHTML="❤️";
+    b.style.left=Math.random()*100+"vw";
+    b.style.fontSize=(14+Math.random()*26)+"px";
+    b.style.animationDuration=(12+Math.random()*10)+"s";
+    bg.appendChild(b);
+}
+
+/* نجوم */
+for(let i=0;i<70;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    stars.appendChild(s);
+}
+
+/* نجمة ساقطة */
+function shootingStar(){
+    let st=document.createElement("div");
+    st.className="shooting-star";
+    st.style.left=Math.random()*40+"vw";
+    st.style.top=Math.random()*40+"vh";
+    stars.appendChild(st);
+    setTimeout(()=>st.remove(),1200);
+}
+setInterval(shootingStar,7000);
+
+/* المنطق */
+const message=`من أول لحظة شوفتك وأنا اتلغبط…
+مش عارف أبتسم ولا أفرح ولا أشكر الدنيا 🤍
+
+آيـــوشـــة…
+استني شوية
+في مفاجأة من قلبي ❤️
+`;
+
+let i=0;
+
+function openHeart(){
+    if(pass.value==="2812009"){
+        lock.classList.add("fade-out");
+        setTimeout(()=>{
+            lock.style.display="none";
+            love.style.display="flex";
+            love.classList.add("fade-in");
+            music.play();
+            typeText();
+        },1200);
+    }else alert("كلمة السر غلط 😌");
+}
+
+function typeText(){
+    if(i<message.length){
+        text.innerHTML+=message.charAt(i).replace(/\n/g,"<br>");
+        i++;
+        setTimeout(typeText,50);
+    }else startCountdown();
+}
+
+function startCountdown(){
+    let c=10;
+    countdown.style.display="block";
+    countdown.innerHTML=c;
+    let t=setInterval(()=>{
+        c--;
+        countdown.innerHTML=c;
+        if(c===0){
+            clearInterval(t);
+            countdown.style.display="none";
+            finalText.style.display="block";
+            photos.style.display="block";
+            setTimeout(()=>img2.style.opacity=1,3000);
+            setTimeout(()=>bodaName.style.display="block",5500);
+        }
+    },1000);
+}
+</script>
+
+</body>
+</html>
